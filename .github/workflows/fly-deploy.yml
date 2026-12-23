@@ -5,6 +5,11 @@ on:
   push:
     branches:
       - main
+    # 문서만 바뀌면 운영 서버를 다시 띄우지 않는다
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+      - '.github/**'
 jobs:
   deploy:
     name: Deploy app
